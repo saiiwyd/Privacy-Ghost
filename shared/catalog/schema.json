@@ -1,0 +1,112 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PrivacyGhostServiceCatalog",
+  "description": "Machine-readable mirror of docs/services/CATALOG.md. Drives Kill Switch deletion requests.",
+  "type": "object",
+  "required": ["version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Semver of the catalog itself, not of any single entry."
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/Entry" }
+    }
+  },
+  "definitions": {
+    "Entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slug",
+        "name",
+        "category",
+        "homepage",
+        "privacy_policy_url",
+        "deletion_mechanism",
+        "privacy_contact",
+        "identity_proof_required",
+        "response_sla_days",
+        "evidence_returned",
+        "verification_status"
+      ],
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]*$",
+          "description": "url-safe identifier"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "social",
+            "saas",
+            "commerce",
+            "streaming",
+            "communication",
+            "finance",
+            "dating",
+            "gaming"
+          ]
+        },
+        "homepage": { "type": "string", "format": "uri" },
+        "privacy_policy_url": { "type": "string", "format": "uri" },
+        "deletion_mechanism": {
+          "type": "string",
+          "enum": ["email_gdpr_ccpa", "in_account_only", "both", "web_form"]
+        },
+        "privacy_contact": {
+          "type": "string",
+          "description": "Email address or URL we will use. May be empty for in_account_only entries."
+        },
+        "identity_proof_required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "email_ownership",
+              "government_id",
+              "account_username",
+              "last_login_or_payment",
+              "notarized_affidavit"
+            ]
+          }
+        },
+        "response_sla_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 90
+        },
+        "evidence_returned": {
+          "type": "string",
+          "enum": ["email_confirmation", "in_app_notice", "none"]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "contact_verified",
+            "pilot_passed",
+            "launch_ready",
+            "launch_blocked"
+          ]
+        },
+        "verified_at": {
+          "type": ["string", "null"],
+          "format": "date"
+        },
+        "verified_by": {
+          "type": ["string", "null"]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

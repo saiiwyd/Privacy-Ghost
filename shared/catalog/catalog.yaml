@@ -1,0 +1,339 @@
+# Privacy Ghost — Service Catalog (machine-readable)
+# Mirror of docs/services/CATALOG.md, validated against shared/catalog/schema.json.
+# Every entry below is `unverified` and MUST pass docs/services/CATALOG.md §3
+# before being served to a real user. The submission engine refuses to send
+# real (non-dry-run) mail for any entry that is not `launch_ready`.
+
+version: "0.1.0"
+updated_at: "2026-05-23"
+
+entries:
+
+  # ── Social platforms ──────────────────────────────────────
+  - slug: linkedin
+    name: LinkedIn
+    category: social
+    homepage: https://www.linkedin.com
+    privacy_policy_url: https://www.linkedin.com/legal/privacy-policy
+    deletion_mechanism: both
+    privacy_contact: dpo@linkedin.com
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    verified_at: null
+    verified_by: null
+    notes: "DPO contact published; LinkedIn also exposes a web Privacy Form. Pilot via DPO email."
+
+  - slug: reddit
+    name: Reddit
+    category: social
+    homepage: https://www.reddit.com
+    privacy_policy_url: https://www.reddit.com/policies/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://www.reddit.com/personal-data-request
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Web form is canonical channel; email contact not consistently honored. Web_form mechanism likely truer once verified."
+
+  - slug: pinterest
+    name: Pinterest
+    category: social
+    homepage: https://www.pinterest.com
+    privacy_policy_url: https://policy.pinterest.com/en/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy-rights@pinterest.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: tumblr
+    name: Tumblr
+    category: social
+    homepage: https://www.tumblr.com
+    privacy_policy_url: https://www.tumblr.com/privacy
+    deletion_mechanism: both
+    privacy_contact: privacy@automattic.com
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Owned by Automattic; in-account delete works; privacy contact for GDPR escalation."
+
+  - slug: quora
+    name: Quora
+    category: social
+    homepage: https://www.quora.com
+    privacy_policy_url: https://www.quora.com/about/privacy
+    deletion_mechanism: in_account_only
+    privacy_contact: ""
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: in_app_notice
+    verification_status: unverified
+    notes: "We coach the user; we do not submit. Tracker reads 'submitted (manual)'."
+
+  - slug: x_twitter
+    name: X (Twitter)
+    category: social
+    homepage: https://x.com
+    privacy_policy_url: https://x.com/en/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://help.x.com/forms/privacy
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Privacy contact is a web form; we will likely need Playwright once we automate."
+
+  # ── Communication / messaging ─────────────────────────────
+  - slug: discord
+    name: Discord
+    category: communication
+    homepage: https://discord.com
+    privacy_policy_url: https://discord.com/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://dis.gd/request
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: slack
+    name: Slack
+    category: communication
+    homepage: https://slack.com
+    privacy_policy_url: https://slack.com/trust/privacy/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@salesforce.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Salesforce-owned; workspace-admin context matters. Personal-data DSAR is via Salesforce DPO."
+
+  - slug: zoom
+    name: Zoom
+    category: communication
+    homepage: https://zoom.us
+    privacy_policy_url: https://explore.zoom.us/en/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@zoom.us
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: snapchat
+    name: Snapchat
+    category: communication
+    homepage: https://snapchat.com
+    privacy_policy_url: https://values.snap.com/privacy/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://support.snapchat.com/en-US/i-need-help
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  # ── Streaming / media ─────────────────────────────────────
+  - slug: spotify
+    name: Spotify
+    category: streaming
+    homepage: https://www.spotify.com
+    privacy_policy_url: https://www.spotify.com/legal/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://support.spotify.com/contact-spotify-account-closure
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "First pilot candidate — mature privacy ops, single-step closure form."
+
+  - slug: netflix
+    name: Netflix
+    category: streaming
+    homepage: https://www.netflix.com
+    privacy_policy_url: https://help.netflix.com/legal/privacy
+    deletion_mechanism: in_account_only
+    privacy_contact: ""
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: in_app_notice
+    verification_status: unverified
+    notes: "We coach the user; no DSAR-by-agent path that's reliably faster than cancel+delete in-account."
+
+  - slug: youtube
+    name: YouTube (Google)
+    category: streaming
+    homepage: https://www.youtube.com
+    privacy_policy_url: https://policies.google.com/privacy
+    deletion_mechanism: in_account_only
+    privacy_contact: ""
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: in_app_notice
+    verification_status: unverified
+    notes: "Coach-only. Account is owned by the Google identity provider; we never touch it."
+
+  # ── SaaS / productivity ───────────────────────────────────
+  - slug: notion
+    name: Notion
+    category: saas
+    homepage: https://www.notion.so
+    privacy_policy_url: https://www.notion.so/Privacy-Policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@makenotion.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: contact_verified
+    verified_at: "2026-06-24"
+    verified_by: "SB"
+    notes: "Contact verified via probe - ticket #5349140"
+
+  - slug: figma
+    name: Figma
+    category: saas
+    homepage: https://www.figma.com
+    privacy_policy_url: https://www.figma.com/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@figma.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: contact_verified
+    verified_at: "2026-06-24"
+    verified_by: "SB"
+    notes: "Contact verified via probe - ticket #5349142"
+
+  - slug: canva
+    name: Canva
+    category: saas
+    homepage: https://www.canva.com
+    privacy_policy_url: https://www.canva.com/policies/privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@canva.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: dropbox
+    name: Dropbox
+    category: saas
+    homepage: https://www.dropbox.com
+    privacy_policy_url: https://www.dropbox.com/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@dropbox.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: contact_verified
+    verified_at: "2026-06-24"
+    verified_by: "SB"
+    notes: "Contact verified via probe - ticket #26426134"
+
+  - slug: evernote
+    name: Evernote
+    category: saas
+    homepage: https://evernote.com
+    privacy_policy_url: https://evernote.com/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@evernote.com
+    identity_proof_required: [email_ownership]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  # ── Commerce ──────────────────────────────────────────────
+  - slug: ebay
+    name: eBay
+    category: commerce
+    homepage: https://www.ebay.com
+    privacy_policy_url: https://www.ebay.com/help/policies/member-behaviour-policies/user-privacy-notice-privacy-policy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://www.ebay.com/help/policies/your-privacy/ebay-data-deletion-request
+    identity_proof_required: [email_ownership, account_username, last_login_or_payment]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: etsy
+    name: Etsy
+    category: commerce
+    homepage: https://www.etsy.com
+    privacy_policy_url: https://www.etsy.com/legal/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@etsy.com
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: airbnb
+    name: Airbnb
+    category: commerce
+    homepage: https://www.airbnb.com
+    privacy_policy_url: https://www.airbnb.com/help/article/2855
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://www.airbnb.com/help/contact_us
+    identity_proof_required: [email_ownership, account_username, government_id]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Government ID often required because hosts and guests have prior bookings."
+
+  - slug: uber
+    name: Uber
+    category: commerce
+    homepage: https://www.uber.com
+    privacy_policy_url: https://privacy.uber.com
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://privacy.uber.com/privacy-requests
+    identity_proof_required: [email_ownership, last_login_or_payment]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  # ── Dating ────────────────────────────────────────────────
+  - slug: tinder
+    name: Tinder
+    category: dating
+    homepage: https://tinder.com
+    privacy_policy_url: https://policies.tinder.com/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: privacy@gotinder.com
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  - slug: bumble
+    name: Bumble
+    category: dating
+    homepage: https://bumble.com
+    privacy_policy_url: https://bumble.com/en/privacy
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: feedback@team.bumble.com
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+
+  # ── Gaming ────────────────────────────────────────────────
+  - slug: steam
+    name: Steam (Valve)
+    category: gaming
+    homepage: https://store.steampowered.com
+    privacy_policy_url: https://store.steampowered.com/privacy_agreement
+    deletion_mechanism: email_gdpr_ccpa
+    privacy_contact: https://help.steampowered.com/en/wizard/HelpWithLoginInfo?issueid=406
+    identity_proof_required: [email_ownership, account_username]
+    response_sla_days: 30
+    evidence_returned: email_confirmation
+    verification_status: unverified
+    notes: "Steam Support is the canonical channel; account-deletion ticket has its own wizard."

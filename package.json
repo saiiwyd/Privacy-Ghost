@@ -1,0 +1,20 @@
+{
+  "name": "privacy-ghost",
+  "version": "1.0.0",
+  "description": "The zero-knowledge privacy suite for citizens",
+  "private": true,
+  "workspaces": [
+    "web",
+    "agent-mobile"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=web",
+    "build:web": "npm run build --workspace=web"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "node-exports-info": "^1.6.0"
+  }
+}
